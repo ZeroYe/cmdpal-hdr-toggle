@@ -21,7 +21,7 @@ internal sealed partial class HdrMonitorsPage : ListPage
         _onStateChanged = onStateChanged;
         _onDisplaysQueried = onDisplaysQueried;
 
-        Id = "ZeroYe.HdrToggleExtension.MonitorsPage";
+        Id = HdrCommandIds.MonitorsPage;
         Icon = IconHelpers.FromRelativePath("Assets\\AppIcon.png");
         Title = "屏幕 HDR 管理 (HDR Displays)";
         Name = "打开 HDR 管理";

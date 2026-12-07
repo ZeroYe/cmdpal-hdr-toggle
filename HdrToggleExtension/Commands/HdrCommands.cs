@@ -4,6 +4,23 @@ using Microsoft.CommandPalette.Extensions.Toolkit;
 
 namespace HdrToggleExtension.Commands;
 
+internal static class HdrCommandIds
+{
+    public const string Toggle = "ZeroYe.HdrToggleExtension.Toggle";
+    public const string MonitorsPage = "ZeroYe.HdrToggleExtension.MonitorsPage";
+    public const string Enable = "ZeroYe.HdrToggleExtension.Enable";
+    public const string Disable = "ZeroYe.HdrToggleExtension.Disable";
+    public const string EnableAll = "ZeroYe.HdrToggleExtension.EnableAll";
+    public const string DisableAll = "ZeroYe.HdrToggleExtension.DisableAll";
+    public const string Refresh = "ZeroYe.HdrToggleExtension.Refresh";
+
+    public static string ForDisplayToggle(string stableKey) => $"ZeroYe.HdrToggleExtension.Display.Toggle.{stableKey}";
+    public static string ForDisplayEnable(string stableKey) => $"ZeroYe.HdrToggleExtension.Display.Enable.{stableKey}";
+    public static string ForDisplayDisable(string stableKey) => $"ZeroYe.HdrToggleExtension.Display.Disable.{stableKey}";
+    public static string ForDisplayUnsupported(string stableKey) => $"ZeroYe.HdrToggleExtension.Display.Unsupported.{stableKey}";
+    public static string ForDisplaySetDefault(string stableKey) => $"ZeroYe.HdrToggleExtension.Display.SetDefault.{stableKey}";
+}
+
 internal static class HdrCommandFeedback
 {
     public static CommandResult BuildResult(string message, bool showToast, bool keepOpen)
@@ -65,6 +82,7 @@ internal sealed partial class ToggleSingleMonitorHdrCommand : InvokableCommand
         _stableKey = display.StableKey;
         _settings = settings;
         _onChanged = onChanged;
+        Id = HdrCommandIds.ForDisplayToggle(display.StableKey);
         Name = display.IsHdrEnabled ? "关闭 HDR" : "开启 HDR";
         Icon = IconHelpers.FromRelativePath(display.IsHdrEnabled ? "Assets\\HdrOff.png" : "Assets\\HdrOn.png");
     }
@@ -94,6 +112,7 @@ internal sealed partial class SetSingleMonitorHdrCommand : InvokableCommand
         _enable = enable;
         _settings = settings;
         _onChanged = onChanged;
+        Id = enable ? HdrCommandIds.ForDisplayEnable(display.StableKey) : HdrCommandIds.ForDisplayDisable(display.StableKey);
         Name = enable ? "开启 HDR" : "关闭 HDR";
         Icon = IconHelpers.FromRelativePath(enable ? "Assets\\HdrOn.png" : "Assets\\HdrOff.png");
     }
@@ -115,6 +134,7 @@ internal sealed partial class UnsupportedHdrCommand : InvokableCommand
     {
         _displayLabel = display.DisplayLabel;
         _settings = settings;
+        Id = HdrCommandIds.ForDisplayUnsupported(display.StableKey);
         Name = "不支持 HDR";
         Icon = IconHelpers.FromRelativePath("Assets\\HdrUnsupported.png");
     }
@@ -145,6 +165,7 @@ internal sealed partial class SetDefaultTargetCommand : InvokableCommand
         _targetDisplayName = targetDisplayName;
         _settings = settings;
         _onChanged = onChanged;
+        Id = HdrCommandIds.ForDisplaySetDefault(targetValue);
         Name = "设为默认控制目标";
         Icon = new IconInfo("\uE734"); // Star
     }
@@ -174,6 +195,7 @@ internal sealed partial class ToggleTargetHdrCommand : InvokableCommand
         _settings = settings;
         _onChanged = onChanged;
         _forceKeepOpen = forceKeepOpen;
+        Id = HdrCommandIds.Toggle;
         Name = "切换 HDR";
         Icon = IconHelpers.FromRelativePath("Assets\\AppIcon.png");
     }
@@ -232,6 +254,9 @@ internal sealed partial class SetBatchHdrCommand : InvokableCommand
         _settings = settings;
         _onChanged = onChanged;
         _forceKeepOpen = forceKeepOpen;
+        Id = allDisplays
+            ? (enable ? HdrCommandIds.EnableAll : HdrCommandIds.DisableAll)
+            : (enable ? HdrCommandIds.Enable : HdrCommandIds.Disable);
         Name = allDisplays
             ? (enable ? "全部开启 HDR" : "全部关闭 HDR")
             : (enable ? "开启 HDR" : "关闭 HDR");
@@ -284,6 +309,7 @@ internal sealed partial class RefreshHdrStatusCommand : InvokableCommand
     {
         _settings = settings;
         _onRefresh = onRefresh;
+        Id = HdrCommandIds.Refresh;
         Name = "刷新状态";
         Icon = new IconInfo("\uE72C"); // Refresh
     }

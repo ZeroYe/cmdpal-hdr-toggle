@@ -125,6 +125,26 @@ public sealed partial class HdrToggleExtensionCommandsProvider : CommandProvider
             : [_toggleItem, _manageItem];
     }
 
+    public override ICommandItem? GetCommandItem(string id)
+    {
+        return id switch
+        {
+            HdrCommandIds.Toggle => _toggleItem,
+            HdrCommandIds.MonitorsPage => _manageItem,
+            HdrCommandIds.Enable => _enableItem,
+            HdrCommandIds.Disable => _disableItem,
+            HdrCommandIds.EnableAll => _enableAllContext,
+            HdrCommandIds.DisableAll => _disableAllContext,
+            HdrCommandIds.Refresh => _refreshContext,
+            _ => base.GetCommandItem(id),
+        };
+    }
+
+    public override ICommand? GetCommand(string id)
+    {
+        return GetCommandItem(id)?.Command ?? base.GetCommand(id);
+    }
+
     public override void Dispose()
     {
         if (!_disposed)
