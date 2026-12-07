@@ -1,0 +1,20 @@
+# Build outputs
+bin/
+obj/
+AppPackages/
+BundleArtifacts/
+*.user
+*.suo
+*.cache
+
+# IDE
+.vs/
+.vscode/
+
+# Certificates / signing keys (never commit private keys)
+*.pfx
+*.snk
+*.cer
+certs/
+
+# Note: Keep Properties/launchSettings.json and *.pubxml per Command Palette MSIX guidelines

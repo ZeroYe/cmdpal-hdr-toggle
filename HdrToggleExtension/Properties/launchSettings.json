@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "HdrToggleExtension (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    },
+    "HdrToggleExtension (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

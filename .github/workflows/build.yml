@@ -1,0 +1,44 @@
+name: Build MSIX
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ x64, ARM64 ]
+
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build unsigned Release MSIX (${{ matrix.platform }})
+        shell: pwsh
+        run: |
+          dotnet build HdrToggleExtension/HdrToggleExtension.csproj `
+            -c Release `
+            -p:Platform=${{ matrix.platform }} `
+            -p:GenerateAppxPackageOnBuild=true `
+            -p:AppxPackageSigningEnabled=false `
+            -p:UapAppxPackageBuildMode=SideloadOnly `
+            -p:AppxPackageDir="${{ github.workspace }}\AppPackages\${{ matrix.platform }}\"
+
+      - name: Upload MSIX artifact (${{ matrix.platform }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: HdrToggleExtension-${{ matrix.platform }}-msix
+          path: AppPackages/${{ matrix.platform }}/**/*.msix
+          if-no-files-found: error
